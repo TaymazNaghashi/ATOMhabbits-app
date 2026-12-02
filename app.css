@@ -1,0 +1,45 @@
+/* Habits: only what the shared kit (kit.css) doesn't already cover */
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 14px; }
+.daypill { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0 10px; border-radius: 12px;
+           background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); color: var(--text-3); font-size: 11px; font-weight: 600;
+           transition: background .15s, color .15s, transform .1s var(--ease); }
+.daypill b { font-size: 15px; color: var(--text-2); font-weight: 600; }
+.daypill i { position: absolute; left: 10px; right: 10px; bottom: 5px; height: 2px; border-radius: 1px;
+             background: linear-gradient(90deg, var(--teal) calc(var(--p) * 100%), rgba(255,255,255,.08) 0); }
+.daypill.on { background: var(--surface-solid); box-shadow: inset 0 0 0 1px var(--line-hi); color: var(--text-2); }
+.daypill.on b { color: var(--text); }
+.daypill:active { transform: scale(.95); }
+
+.cards { display: grid; gap: 12px; margin-top: 6px; }
+.hcard { padding: 14px; cursor: pointer; transition: border-color .15s; }
+@media (hover: hover) and (pointer: fine) { .hcard:hover { border-color: var(--line-hi); } }
+.hhead { display: flex; align-items: flex-start; gap: 12px; }
+.hname { font-weight: 600; font-size: 15.5px; letter-spacing: -0.012em; }
+.hheat { margin-top: 14px; overflow: hidden; }
+.hcard .check { margin-top: 6px; }
+.ibox { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; flex: none; color: var(--accent);
+        background: color-mix(in srgb, var(--accent) 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 26%, transparent); }
+.ibox .i { width: 20px; height: 20px; }
+.ibox.big { width: 42px; height: 42px; }
+
+.igrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 4px; max-height: 196px; overflow: auto; padding: 2px; }
+.ipick { height: 40px; border-radius: 10px; display: grid; place-items: center; color: var(--text-2); }
+@media (hover: hover) and (pointer: fine) { .ipick:hover { background: var(--surface-hi); color: var(--text); } }
+.ipick.on { background: var(--surface-solid); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-hi); }
+.row-fields.three { grid-template-columns: 1fr 1.2fr 1fr; }
+
+.legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 10px; font-size: 11.5px; color: var(--text-3); }
+.legend span { margin: 0 4px; }
+.legend i { width: 11px; height: 11px; border-radius: 3px; background: rgba(255,255,255,.05); }
+.legend i.l1 { background: color-mix(in srgb, var(--teal) 30%, transparent); } .legend i.l2 { background: color-mix(in srgb, var(--teal) 55%, transparent); }
+.legend i.l3 { background: color-mix(in srgb, var(--teal) 80%, transparent); } .legend i.l4 { background: var(--teal); }
+
+.itable { overflow: hidden; }
+.irow { display: grid; grid-template-columns: 1fr 54px 48px 46px 50px 46px; align-items: center; gap: 4px; padding: 10px 14px; font-size: 14px; cursor: pointer; }
+.irow + .irow { border-top: 1px solid var(--line); }
+@media (hover: hover) and (pointer: fine) { .irow:not(.ihead):hover { background: var(--surface-hi); } }
+.irow .mono { text-align: right; color: var(--text-2); font-size: 13px; }
+.irow .iname { display: flex; align-items: center; gap: 9px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ihead { font-size: 12px; color: var(--text-3); cursor: default; }
+.ihead span:not(:first-child) { text-align: right; }
+@media (max-width: 420px) { .irow { grid-template-columns: 1fr 44px 40px 40px 40px; } .irow > :nth-child(6) { display: none; } }
