@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Habits</title>
+<meta name="description" content="Habits with streaks, rest days and heatmaps - synced with ATOM.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Habits">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="kit.css?v=c81a68f554">
+<link rel="stylesheet" href="app.css?v=c81a68f554">
+</head>
+<body>
+<div class="shell">
+  <main class="main">
+    <header class="top"><div class="bar">
+      <div class="lead"><button class="icon-btn" id="btn-settings" aria-label="Settings"></button></div>
+      <div class="small" id="small">Today</div>
+      <div class="trail"><button class="icon-btn" id="btn-add" aria-label="New habit"></button></div>
+    </div></header>
+    <div class="large"><div class="eyebrow" id="eyebrow"></div><h1 class="h1" id="title">Today</h1></div>
+    <div class="wrap" id="page"></div>
+  </main>
+</div>
+<nav class="tabbar" aria-label="Views"><div class="tabbar-in" id="tabbar"></div></nav>
+<section class="page" id="settings-page" role="dialog" aria-modal="true" aria-labelledby="settings-title" aria-hidden="true" hidden>
+  <header class="page-bar"><h1 class="h1" id="settings-title">Settings</h1><button class="icon-btn boxed" id="settings-close" aria-label="Close settings"></button></header>
+  <div class="page-body" id="settings-body"></div>
+</section>
+<script src="kit.js?v=c81a68f554"></script>
+<script src="model.js?v=c81a68f554"></script>
+<script src="docsync.js?v=c81a68f554"></script>
+<script src="habitsync.js?v=c81a68f554"></script>
+<script src="hub.js?v=c81a68f554"></script>
+<script src="widgets.js?v=c81a68f554"></script>
+<script src="habitio.js?v=c81a68f554"></script>
+<script src="app.js?v=c81a68f554"></script>
+</body>
+</html>
