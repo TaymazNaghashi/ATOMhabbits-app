@@ -1,0 +1,194 @@
+/* Habits: only what the shared kit (kit.css) doesn't already cover */
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 14px; }
+.daypill { --sq-stroke: var(--line); position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0 10px; border-radius: var(--r-ctrl);
+           background: var(--bg); box-shadow: inset 0 0 0 1px var(--sq-stroke); color: var(--text-3); font-size: 11px; font-weight: 600;
+           transition: background-color var(--t-med) var(--spring-smooth), color var(--t-med), box-shadow var(--t-med), transform var(--d-bouncy) var(--spring-bouncy); }
+.daypill b { font-size: 15px; color: var(--text-2); font-weight: 600; transition: color var(--t-med); }
+.daypill i { position: absolute; inset-inline: 10px; bottom: 5px; height: 2px; border-radius: 1px;
+             background: linear-gradient(90deg, var(--mint) calc(var(--p) * 100%), rgba(255, 255, 255, .10) 0); }
+[dir="rtl"] .daypill i { background: linear-gradient(270deg, var(--mint) calc(var(--p) * 100%), rgba(255, 255, 255, .10) 0); }
+.daypill.on { --sq-stroke: color-mix(in srgb, var(--purple) 55%, transparent); background: color-mix(in srgb, var(--purple) 12%, #000000); color: var(--text-2); }
+.daypill.on b { color: var(--text); }
+/* every date sits in a 26px circle; today's is filled, like Apple's Calendar */
+.daypill b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; line-height: 1;
+             transition: color var(--t-med), background-color var(--t-med); }
+.daypill.today b { background: var(--coral); color: var(--text); }
+.daypill:active { transform: scale(.92); transition-duration: var(--d-press); transition-timing-function: var(--ease-press); }
+
+/* habit card: 20 outside, 12 padding, 8 on the icon well (concentric) */
+.cards { display: grid; gap: 12px; margin-top: 6px; }
+.hcard { padding: 12px; cursor: pointer; }
+.hcard:active:not(:has(.check:active, button:active)) { transform: scale(.985); transition-duration: var(--d-press); transition-timing-function: var(--ease-press); }
+@media (hover: hover) and (pointer: fine) { .hcard:hover { --sq-stroke: var(--line-hi); } }
+.hhead { display: flex; align-items: flex-start; gap: 12px; }
+.hname { font-weight: 600; font-size: 15.5px; letter-spacing: -0.012em; }
+.hheat { margin-top: 12px; overflow: hidden; }
+.hcard .check { margin-top: 7px; }
+.ibox { width: 40px; height: 40px; border-radius: var(--r-sm); display: grid; place-items: center; flex: none; color: var(--accent);
+        background: var(--acc-12); box-shadow: inset 0 0 0 1px var(--acc-32-line); }
+.ibox .i { width: 20px; height: 20px; }
+.ibox.big { width: 44px; height: 44px; }
+
+.igrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 4px; max-height: 196px; overflow: auto; padding: 2px; }
+.ipick { height: 40px; border-radius: var(--r-ctrl-in); display: grid; place-items: center; color: var(--text-2);
+         transition: background-color var(--t-med) var(--spring-smooth), color var(--t-med), box-shadow var(--t-med), transform var(--d-bouncy) var(--spring-bouncy); }
+.ipick:active { transform: scale(.88); transition-duration: var(--d-press); }
+@media (hover: hover) and (pointer: fine) { .ipick:hover { background: var(--wash-hover); color: var(--text); } }
+.ipick.on { background: color-mix(in srgb, var(--purple) 16%, #000000); color: var(--text); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--purple) 45%, transparent); }
+.row-fields.three { grid-template-columns: 1fr 1.2fr 1fr; }
+
+/* the legend's level 0 matches the grid's (kit.css .heat i) exactly */
+.legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 10px; font-size: 11.5px; color: var(--text-3); }
+.legend span { margin: 0 4px; }
+.legend i { width: 11px; height: 11px; border-radius: var(--r-cell); background: rgba(255, 255, 255, .08); }
+.legend i.l1 { background: color-mix(in srgb, var(--mint) 28%, #000000); } .legend i.l2 { background: color-mix(in srgb, var(--mint) 50%, #000000); }
+.legend i.l3 { background: color-mix(in srgb, var(--mint) 74%, #000000); } .legend i.l4 { background: var(--mint); }
+
+.itable { overflow: hidden; }
+.irow { display: grid; grid-template-columns: 1fr 54px 48px 46px 50px 46px; align-items: center; gap: 4px; padding: 10px 14px; font-size: 14px; cursor: pointer;
+        transition: background-color var(--t-med) var(--spring-smooth); }
+.irow + .irow { border-top: 1px solid var(--line-subtle); }
+.irow:not(.ihead):active { background: var(--wash-press); transition-duration: var(--d-press); }
+@media (hover: hover) and (pointer: fine) { .irow:not(.ihead):hover { background: var(--wash-hover); } }
+.irow .mono { text-align: end; color: var(--text-2); font-size: 13px; }
+.irow .iname { display: flex; align-items: center; gap: 9px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ihead { font-size: 12px; color: var(--text-3); cursor: default; }
+.ihead span:not(:first-child) { text-align: end; }
+@media (max-width: 420px) { .irow { grid-template-columns: 1fr 44px 40px 40px 40px; } .irow > :nth-child(6) { display: none; } }
+
+/* freeze stepper: 36px squircle buttons with a 44px hit area */
+.icon-btn.boxed[data-fz], .icon-btn.boxed[data-step], .icon-btn.boxed[data-q] { width: 36px; height: 36px; border-radius: var(--r-ctrl-in); position: relative; }
+.icon-btn.boxed[data-fz]::before, .icon-btn.boxed[data-step]::before, .icon-btn.boxed[data-q]::before { content: ""; position: absolute; inset: -4px; }
+
+/* ---- habit tracker features (layout only: colours and corners come from kit.css tokens) ---- */
+.heat i[data-k] { cursor: pointer; }
+.heat i.slip { box-shadow: inset 0 0 0 1px var(--red); }
+.heat i.noted { outline: 1px solid var(--line-hi); outline-offset: -3px; }
+.yearwrap { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 2px; }
+.yearwrap::-webkit-scrollbar { display: none; }
+.yearwrap .heat { width: max-content; }
+.legend .grow { flex: 1; }
+.chip .icon-btn { width: 32px; height: 32px; margin-inline: 0 -10px; }
+.wdbars { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--sp-2, 8px); align-items: end; height: 108px; }
+.wdbars div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; font-size: 11px; color: var(--text-3); }
+.wdbars i { display: block; width: 100%; min-height: 2px; height: calc(var(--p) * 64px + 2px); background: var(--accent); border-radius: var(--r-sm);
+             transform-origin: bottom; animation: kit-grow var(--d-smooth) var(--spring-smooth) backwards; }
+@keyframes kit-grow { from { transform: scaleY(0); } }
+.wdbars div.low { color: var(--red); }
+.wdbars div.low i { background: var(--red); }
+.wdbars b { font-weight: 600; color: var(--text-2); }
+
+/* Today's habit rows are centred by the kit (.row); the minus / skip buttons stay inside the row */
+.list [data-kind="habit"] .row .tail { margin-block: -10px; }
+
+/* Settings: a full-screen page of its own, as in To-do (slides up over the tabs; the X beside the title closes it) */
+.page { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: var(--bg);
+        overflow: hidden auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+        transform: translateY(100%); transition: transform 360ms var(--spring-smooth); }
+.page.on { transform: none; transition-duration: 480ms; }
+.page-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; background: var(--bg);
+            padding: calc(var(--safe-t) + 12px) var(--side) 12px; }
+.page-bar .h1 { flex: 1; min-width: 0; margin: 0; }
+.page-bar .icon-btn { width: 40px; height: 40px; border-radius: var(--r-pill); }
+.page-body { max-width: var(--maxw, 560px); width: 100%; margin: 0 auto; padding: 4px var(--side) calc(32px + var(--safe-b)); }
+/* a habit's sheet stretches past its top and bottom and springs back - the same rule as To-do's Settings
+   page (contain: the iPhone's rubber band, but the page behind never scrolls along). Other sheets stop dead. */
+.sheet-body.stretch { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+html.page-open, html.page-open body { overflow: hidden; }       /* the page behind doesn't scroll along */
+
+/* ==== progress layer: goals, XP, streak badges and celebrations, in the kit's Apple style ====
+   (pure black, white hairlines, accent tints; nothing 3D) */
+.goalcard { display: grid; gap: 10px; margin-top: 12px; padding: 14px 16px 16px; }
+.goalcard .gc-head { display: flex; align-items: baseline; gap: 10px; }
+.goalcard .gc-head .grow { flex: 1; min-width: 0; }
+.goalcard .gc-t { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.goalcard .gc-s { margin-top: 2px; font-size: 13px; color: var(--text-2); }
+.goalcard .gc-n { font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.goalcard.met .gc-t { color: var(--accent); }
+button.goalcard { width: 100%; text-align: start; color: inherit; font: inherit; }
+.pbar { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--accent) 16%, #000000); overflow: hidden; }
+.pbar > i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); border-radius: inherit; background: var(--accent);
+            transition: width var(--d-smooth) var(--spring-smooth); }
+/* the streak badge beside a name */
+.sbadge { display: inline-flex; align-items: center; gap: 2px; margin-inline-start: 6px; vertical-align: 1px; color: var(--gold);
+          font-size: 12px; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
+.sbadge .i { width: 13px; height: 13px; stroke-width: 2; }
+.sbadge.blaze, .sbadge.crown { color: var(--coral); }
+.sbadge.crown b { font-weight: 800; }
+.sbadge .sb-ice { display: inline-flex; color: var(--periwinkle); margin-inline-start: 2px; }
+.sbadge .sb-ice .i { width: 11px; height: 11px; }
+.irow .sbadge { margin: 0; }
+.stat .tier-name { position: relative; margin-top: 6px; font-size: 12px; color: var(--accent); }
+.risk-dot { display: inline-block; width: 6px; height: 6px; margin-inline-start: 4px; vertical-align: 2px; border-radius: 50%; background: var(--coral); }
+/* a thin bar under a count habit that's under way */
+.minibar { height: 3px; margin-top: 6px; max-width: 160px; border-radius: 2px; background: color-mix(in srgb, var(--accent) 16%, #000000); overflow: hidden; }
+.minibar i { display: block; height: 100%; width: calc(var(--p) * 100%); background: var(--accent); border-radius: inherit; }
+/* "all done" card */
+.allset { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 14px 16px; --sq-stroke: color-mix(in srgb, var(--accent) 40%, transparent);
+          background: color-mix(in srgb, var(--accent) 8%, #000000); }
+.allset > div { display: grid; gap: 2px; min-width: 0; }
+.allset b { font-weight: 600; font-size: 15px; }
+.allset span { font-size: 13px; color: var(--text-2); }
+.i.trophy { width: 28px; height: 28px; color: var(--accent); stroke-width: 1.6; }
+/* the leaderboard's rates, coloured by how well they're going */
+.rate[class*="c-"] { color: var(--accent); }
+.weakest { display: flex; align-items: center; gap: 8px; }
+/* days a freeze forgave */
+.heat i.frozen { background: color-mix(in srgb, var(--periwinkle) 30%, #000000); }
+.frozen-key { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-2); }
+.frozen-key i { width: 10px; height: 10px; border-radius: 3px; background: color-mix(in srgb, var(--periwinkle) 30%, #000000); }
+/* routine: steps done, and the one that's up */
+.rt-prog { display: flex; align-items: center; gap: 10px; }
+.rt-prog .pbar { flex: 1; }
+.rt-prog b { font-size: 13px; color: var(--text-2); }
+.spot { background: color-mix(in srgb, var(--purple) 10%, #000000); }
+/* a perfect day in the strip: every due habit done */
+.daypill.perfect i { background: var(--mint); }
+.daypill.perfect b { color: var(--mint); }
+
+/* ---- bursts: a fixed layer above the page, so a re-render never cuts one off ---- */
+#fx-layer { position: fixed; inset: 0; z-index: 300; pointer-events: none; overflow: hidden; }
+#fx-layer i { position: absolute; display: block; }
+.fx-p { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; }
+.fx-p.pill { width: 4px; height: 10px; margin: -5px 0 0 -2px; border-radius: 2px; }
+.fx-p.spark { width: 8px; height: 2px; margin: -1px 0 0 -4px; border-radius: 1px; }
+.fx-ring { width: 40px; height: 40px; border: 1.5px solid; border-radius: 50%; }
+.fx-xp { font: 600 13px/1 var(--font-display); letter-spacing: -0.01em; color: var(--mint); white-space: nowrap; font-style: normal; }
+.fx-xp.gold, .fx-xp.streak { color: var(--gold); }
+.fx-bump { animation: fx-bump var(--d-pop) var(--spring-pop); }
+@keyframes fx-bump { 40% { transform: scale(1.18); } }
+
+/* ---- full-screen celebration: a black page, one big number, one button ---- */
+.celebrate { position: fixed; inset: 0; z-index: 250; display: flex; flex-direction: column; background: #000000;
+             padding: calc(env(safe-area-inset-top) + 32px) 20px calc(env(safe-area-inset-bottom) + 20px);
+             opacity: 0; transform: translateY(12px); transition: opacity var(--t-slow) var(--spring-smooth), transform var(--d-smooth) var(--spring-smooth); }
+.celebrate.on { opacity: 1; transform: none; }
+.celebrate.off { opacity: 0; transform: none; transition-duration: var(--t-med); }
+.cel-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+.cel-icon { display: grid; place-items: center; width: 88px; height: 88px; margin-bottom: 8px; border-radius: 50%; color: var(--accent);
+            background: color-mix(in srgb, var(--accent) 12%, #000000); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+            transition: transform var(--d-pop) var(--spring-pop); }
+.cel-icon .i { width: 42px; height: 42px; stroke-width: 1.6; }
+.cel-icon.evolve { transform: scale(1.12); }
+.cel-num b { font: 700 72px/1 var(--font-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--accent); display: inline-block; }
+.cel-h { font: 700 28px/1.15 var(--font-display); letter-spacing: -0.02em; }
+.cel-p { max-width: 320px; font-size: 15px; color: var(--text-2); }
+.cel-p b { color: var(--text); font-weight: 600; }
+.cel-evo.pending { opacity: 0; }
+.cel-evo.on { opacity: 1; transition: opacity var(--t-slow); }
+.cel-p.small { font-size: 13px; }
+.cel-body .stats { width: 100%; max-width: 380px; margin-top: 14px; text-align: start; }
+.stats.three { grid-template-columns: repeat(3, 1fr); }
+.stats.three .stat { min-height: 80px; }
+.stat .v b { font: inherit; display: inline-block; }
+.cel-days { width: 100%; max-width: 380px; margin-top: 16px; }
+.cel-days.six { grid-template-columns: repeat(6, 1fr); }
+.cel-days .daypill { pointer-events: none; }
+.cel-days .daypill.lit b { color: var(--coral); }
+.cel-days .daypill.lit .i { width: 16px; height: 16px; }
+.cel-days .daypill.today { --sq-stroke: color-mix(in srgb, var(--coral) 55%, transparent); }
+.cel-list { display: grid; gap: 6px; width: 100%; max-width: 380px; margin-top: 12px; text-align: start; }
+.cel-foot { width: 100%; max-width: 420px; margin: 0 auto; }
+@media (prefers-reduced-motion: reduce) { .celebrate, .cel-icon { transition: none; } }
+
+.cel-days .daypill.today b { background: none; }
